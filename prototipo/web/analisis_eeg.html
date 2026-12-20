@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>Neuro Radar / Análisis EEG / Carga masiva</title>
+<link rel="stylesheet" href="/estilos.css"/>
+</head>
+<body>
+<header>
+  <p class="aviso">Análisis exploratorio de indicadores del dispositivo. No es un diagnóstico ni un biomarcador clínico validado. Los índices attention/meditation son propietarios. Las bandas no se etiquetan como µV².</p>
+  <p><a href="/">← Volver a la demostración sintética</a></p>
+  <h1>Neuro Radar / Análisis EEG / Carga masiva</h1>
+  <p>Importación local de CSV (esquema tipo NeuroSky/ThinkGear). Procesamiento en este equipo. Sin envío a servicios externos.</p>
+</header>
+<main>
+  <nav class="botones" aria-label="Secciones">
+    <button type="button" data-panel="carga" class="activo">1. Carga masiva</button>
+    <button type="button" data-panel="individual">2. Análisis individual</button>
+    <button type="button" data-panel="comparacion">3. Comparación</button>
+    <button type="button" data-panel="exportacion">4. Exportación</button>
+    <button type="button" data-panel="temporal">5. Patrones y dot plot</button>
+  </nav>
+
+  <section id="panel-carga">
+    <h2>Carga masiva</h2>
+    <p>Seleccione de 1 a 100 CSV. Puede arrastrarlos al área inferior. Asigne sujeto/sesión seudonimizados (`SUJETO_001`). No use nombres reales como identificador público.</p>
+    <div id="zona-drop" class="zona-drop" tabindex="0">
+      <p>Arrastre archivos CSV aquí o use el selector.</p>
+      <input type="file" id="archivos" accept=".csv,text/csv" multiple/>
+    </div>
+    <label>Umbral poorSignal deficiente
+      <input type="number" id="umbral-poor" value="50" min="0" max="200" step="1"/>
+    </label>
+    <div class="botones">
+      <button type="button" id="boton-validar">Validar selección</button>
+      <button type="button" id="boton-procesar">Procesar lote</button>
+      <button type="button" id="boton-datos-repo">Importar carpeta DATOS del repositorio</button>
+    </div>
+    <p id="progreso-texto" role="status">Sin archivos seleccionados.</p>
+    <progress id="progreso" max="100" value="0"></progress>
+    <table>
+      <thead>
+        <tr>
+          <th>Archivo</th>
+          <th>Sujeto</th>
+          <th>Sesión</th>
+          <th>Estado</th>
+          <th>Registros</th>
+          <th>Columnas</th>
+          <th>Detalle</th>
+        </tr>
+      </thead>
+      <tbody id="tabla-lote"></tbody>
+    </table>
+    <h3>Historial de importaciones</h3>
+    <pre id="historial"></pre>
+  </section>
+
+  <section id="panel-individual" hidden>
+    <h2>Análisis individual</h2>
+    <label>Registro
+      <select id="selector-registro"></select>
+    </label>
+    <button type="button" id="boton-cargar-registro">Mostrar</button>
+    <button type="button" id="boton-reanalizar">Volver a analizar</button>
+    <div id="detalle-individual"></div>
+    <canvas id="lienzo-atencion" width="800" height="220" aria-label="Atención"></canvas>
+    <canvas id="lienzo-relajacion" width="800" height="220" aria-label="Relajación"></canvas>
+    <canvas id="lienzo-bandas" width="800" height="260" aria-label="Bandas"></canvas>
+  </section>
+
+  <section id="panel-comparacion" hidden>
+    <h2>Comparación</h2>
+    <p>Seleccione varios registros. Sin mapas topográficos: no hay montaje multicanal.</p>
+    <div id="lista-comparar"></div>
+    <button type="button" id="boton-comparar">Comparar seleccionados</button>
+    <pre id="salida-comparacion"></pre>
+    <canvas id="lienzo-barras" width="800" height="280" aria-label="Barras comparativas"></canvas>
+  </section>
+
+  <section id="panel-exportacion" hidden>
+    <h2>Exportación</h2>
+    <p>Los archivos quedan en <code>prototipo/datos/neuro_radar_data/</code>. También puede descargar desde aquí.</p>
+    <label>Registro a exportar
+      <select id="selector-export"></select>
+    </label>
+    <div class="botones">
+      <button type="button" data-export="perfil">JSON perfil</button>
+      <button type="button" data-export="excel">Excel</button>
+      <button type="button" data-export="estadisticas">CSV estadísticas</button>
+      <button type="button" data-export="bandas">CSV bandas</button>
+      <button type="button" data-export="calidad">CSV calidad</button>
+      <button type="button" data-export="atencion">PNG atención</button>
+      <button type="button" data-export="relajacion">PNG relajación</button>
+      <button type="button" data-export="bandas_png">PNG bandas</button>
+    </div>
+    <h3>Comparación exportada</h3>
+    <div class="botones">
+      <a href="/api/masivo/export-comparacion/json">resumen.json</a>
+      <a href="/api/masivo/export-comparacion/csv">matriz_caracteristicas.csv</a>
+      <a href="/api/masivo/export-comparacion/excel">comparacion_general.xlsx</a>
+      <a href="/api/masivo/matriz-ia">matriz IA (JSON)</a>
+    </div>
+    <p id="estado-export" role="status"></p>
+  </section>
+
+  <section id="panel-temporal" hidden>
+    <h2>Patrones y dot plot temporal</h2>
+    <p>Cada punto es una lectura real del indicador espectral del dispositivo. No es una onda EEG cruda ni un diagnóstico.</p>
+    <label>Registro
+      <select id="selector-temporal"></select>
+    </label>
+    <button type="button" id="boton-temporal">Cargar serie completa</button>
+    <p id="duracion-temporal"></p>
+    <div id="leyenda-bandas" class="leyenda"></div>
+    <div class="botones">
+      <button type="button" id="bandas-todas">Mostrar todas</button>
+      <button type="button" id="escala-lineal">Escala lineal</button>
+      <button type="button" id="escala-log">Escala logarítmica</button>
+      <button type="button" id="zoom-reset">Ver todo</button>
+      <button type="button" id="export-puntos">CSV de puntos mostrados</button>
+      <a id="export-png" href="#">PNG del dot plot</a>
+    </div>
+    <canvas id="lienzo-dot" width="860" height="360" aria-label="Dot plot de las ocho bandas"></canvas>
+    <p id="tooltip-dot" role="status"></p>
+    <h3>Métricas aparte de las subbandas</h3>
+    <canvas id="lienzo-extra" width="860" height="220" aria-label="Atención, relajación, calidad y parpadeo"></canvas>
+    <h3>Patrones detectados</h3>
+    <label>Filtro de banda <input id="filtro-banda" placeholder="theta"/></label>
+    <label>Filtro de patrón <input id="filtro-patron" placeholder="Pico"/></label>
+    <label>Calidad
+      <select id="filtro-calidad"><option value="">Todas</option><option>Aceptable</option><option>Revisar</option></select>
+    </label>
+    <table>
+      <thead><tr><th>Tiempo</th><th>Banda</th><th>Patrón</th><th>Intensidad</th><th>Calidad</th></tr></thead>
+      <tbody id="tabla-patrones"></tbody>
+    </table>
+    <p id="explicacion-patron"></p>
+    <h3>Comparación temporal</h3>
+    <label><input type="radio" name="eje-comp" value="absoluto" checked/> Tiempo transcurrido</label>
+    <label><input type="radio" name="eje-comp" value="porcentaje"/> Porcentaje de la sesión (exploratorio)</label>
+    <button type="button" id="boton-comparar-temporal">Comparar registros marcados en la pestaña 3</button>
+    <pre id="salida-temporal-comp"></pre>
+  </section>
+</main>
+<script src="/analisis_eeg.js"></script>
+</body>
+</html>

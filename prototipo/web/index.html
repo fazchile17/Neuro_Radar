@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>
+<title>NeuroRadar — demostración local</title>
+<link rel="stylesheet" href="/estilos.css"/>
+</head>
+<body>
+<header>
+  <p class="aviso">DEMOSTRACIÓN CON DATOS SINTÉTICOS. No permite conclusiones clínicas. Si se importa un registro que no es sintético, el reporte hace sólo un análisis técnico y no clasifica.</p>
+  <h1>NeuroRadar</h1>
+  <p>Prototipo de laboratorio para recorrer calidad, procesamiento, características y una clasificación experimental de patrones artificiales A, B y C. No diagnostica TDAH ni usa escalas clínicas.</p>
+  <p><a href="/analisis_eeg.html">Abrir Neuro Radar / Análisis EEG / Carga masiva</a></p>
+</header>
+<main>
+  <section>
+    <h2>1. Escenario o importación</h2>
+    <div class="botones" id="escenarios">
+      <button type="button" data-escenario="limpio">Escenario limpio</button>
+      <button type="button" data-escenario="artefactado">Calidad insuficiente</button>
+      <button type="button" data-escenario="canales_insuficientes">Canales insuficientes</button>
+      <button type="button" data-escenario="eventos_ausentes">Sin eventos</button>
+      <button type="button" data-escenario="dominio_incompatible">Dominio no validado</button>
+    </div>
+    <form id="importar">
+      <label>Metadatos JSON <input type="file" id="archivo-meta" accept=".json,application/json"/></label>
+      <label>Señal CSV <input type="file" id="archivo-senal" accept=".csv,text/csv"/></label>
+      <button type="submit" id="boton-importar">Importar registro</button>
+    </form>
+    <p id="estado" role="status" aria-live="polite">Sin ejecución. Elija un escenario.</p>
+  </section>
+  <section id="panel-resultado" hidden>
+    <h2>2. Metadatos y procedencia</h2>
+    <dl id="metadatos"></dl>
+    <h2>3. Señal</h2>
+    <p id="nota-senal"></p>
+    <label>Canal mostrado
+      <select id="canal-senal" aria-label="Canal mostrado"></select>
+    </label>
+    <p id="escala-senal"></p>
+    <canvas id="lienzo" width="800" height="320" aria-label="Señal cruda y procesada con escala en segundos y microvoltios"></canvas>
+    <h2>4. Calidad y características</h2>
+    <ul id="calidad"></ul>
+    <table>
+      <thead><tr><th>Característica</th><th>Valor</th><th>Unidad</th><th>Motivo</th></tr></thead>
+      <tbody id="tabla"></tbody>
+    </table>
+    <h2>5. Clasificación experimental</h2>
+    <div id="clasificacion"></div>
+    <p><a id="enlace-json" href="#">Exportar JSON de esta ejecución</a> · <a id="enlace-html" href="#">Exportar HTML de esta ejecución</a></p>
+  </section>
+  <section>
+    <h2>6. Tarea Go/NoGo experimental</h2>
+    <p>Versión de navegador, sólo conductual. No es TOVA ni un test validado. El tiempo de reacción usa el reloj del navegador desde que el estímulo aparece en pantalla. El servidor registra la petición, no ese instante, y ninguno de los dos se sincroniza con un EEG físico.</p>
+    <button type="button" id="iniciar-tarea">Iniciar tarea</button>
+    <button type="button" id="cancelar-tarea" disabled>Cancelar tarea</button>
+    <p id="estimulo" class="estimulo" aria-live="assertive">En espera</p>
+    <p id="tarea-estado" role="status"></p>
+    <button type="button" id="alinear" disabled>Intentar alinear estas marcas con un EEG</button>
+    <pre id="tarea-salida"></pre>
+  </section>
+</main>
+<script src="/app.js"></script>
+</body>
+</html>

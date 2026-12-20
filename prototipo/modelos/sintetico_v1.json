@@ -1,0 +1,223 @@
+{
+  "estimable": true,
+  "formato": "neuroradar-linear-1",
+  "dominio": "patrones_sinteticos_ABC",
+  "origenes_permitidos": [
+    "sintetico"
+  ],
+  "clases": [
+    "A",
+    "B",
+    "C"
+  ],
+  "caracteristicas": [
+    "beta_welch_14_21",
+    "theta_welch_3_7",
+    "utla_welch_5_5_10_5",
+    "razon_theta_beta_frontal",
+    "beta_0_200_ms",
+    "sincronia_theta_parietal",
+    "rt_cv"
+  ],
+  "caracteristica_excluida": {
+    "nombre": "theta_250_370_ms",
+    "motivo": "Ventana de 120 ms insuficiente para estimar theta 3–7 Hz."
+  },
+  "media": [
+    3.652423590386946e-11,
+    3.961658219178531e-11,
+    7.338786185800071e-11,
+    10.319821732459559,
+    3.674814612304686e-11,
+    0.7371511119508143,
+    0.1556795550560196
+  ],
+  "escala": [
+    4.031008056091094e-11,
+    4.39634285922323e-11,
+    4.632796859784352e-11,
+    13.86477874866084,
+    4.063818170136866e-11,
+    0.37018164793507385,
+    0.10827109192437642
+  ],
+  "coeficientes": [
+    [
+      0.19787944597496607,
+      -0.0779714972569028,
+      -0.2074746500537513,
+      -0.06807631365378967,
+      0.19767326093072715,
+      0.06252840057492635,
+      -0.08005185608198033
+    ],
+    [
+      -0.08011569294438102,
+      0.18495992103356132,
+      0.0422131863355303,
+      0.18780958340783688,
+      -0.08016176093205284,
+      -0.18883296199615665,
+      0.16140612325635906
+    ],
+    [
+      -0.11776375303058505,
+      -0.1069884237766585,
+      0.16526146371822098,
+      -0.11973326975404737,
+      -0.11751149999867423,
+      0.12630456142123023,
+      -0.08135426717437887
+    ]
+  ],
+  "intercepto": [
+    -0.052100217599777524,
+    -0.07652654847036923,
+    0.12862676607014692
+  ],
+  "C": 0.1,
+  "semilla": 20261022,
+  "participantes_entrenamiento": [
+    "P0001",
+    "P0002",
+    "P0003",
+    "P0006",
+    "P0007",
+    "P0008",
+    "P0011",
+    "P0012",
+    "P0013"
+  ],
+  "participantes_validacion": [
+    "P0004",
+    "P0009",
+    "P0014"
+  ],
+  "participantes_prueba": [
+    "P0005",
+    "P0010",
+    "P0015"
+  ],
+  "omitidos": [],
+  "aciertos_validacion": 1.0,
+  "metricas_prueba": {
+    "definiciones": {
+      "accuracy": "Proporción de participantes de prueba clasificados en su patrón artificial. No es el valor predictivo positivo.",
+      "valor_predictivo_positivo": "TP / (TP + FP) de cada clase. No se llama accuracy.",
+      "sensibilidad": "TP / (TP + FN) de cada clase.",
+      "especificidad": "TN / (TN + FP), uno contra el resto.",
+      "f1": "Media armónica del valor predictivo positivo y la sensibilidad."
+    },
+    "accuracy": 1.0,
+    "n_participantes": 3,
+    "matriz_confusion": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        0,
+        1,
+        0
+      ],
+      [
+        0,
+        0,
+        1
+      ]
+    ],
+    "clases": [
+      "A",
+      "B",
+      "C"
+    ],
+    "por_clase": {
+      "A": {
+        "valor_predictivo_positivo": 1.0,
+        "sensibilidad": 1.0,
+        "especificidad": 1.0,
+        "f1": 1.0,
+        "soporte": 1
+      },
+      "B": {
+        "valor_predictivo_positivo": 1.0,
+        "sensibilidad": 1.0,
+        "especificidad": 1.0,
+        "f1": 1.0,
+        "soporte": 1
+      },
+      "C": {
+        "valor_predictivo_positivo": 1.0,
+        "sensibilidad": 1.0,
+        "especificidad": 1.0,
+        "f1": 1.0,
+        "soporte": 1
+      }
+    }
+  },
+  "metricas_baseline_mayoria": {
+    "definiciones": {
+      "accuracy": "Proporción de participantes de prueba clasificados en su patrón artificial. No es el valor predictivo positivo.",
+      "valor_predictivo_positivo": "TP / (TP + FP) de cada clase. No se llama accuracy.",
+      "sensibilidad": "TP / (TP + FN) de cada clase.",
+      "especificidad": "TN / (TN + FP), uno contra el resto.",
+      "f1": "Media armónica del valor predictivo positivo y la sensibilidad."
+    },
+    "accuracy": 0.3333333333333333,
+    "n_participantes": 3,
+    "matriz_confusion": [
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ],
+      [
+        1,
+        0,
+        0
+      ]
+    ],
+    "clases": [
+      "A",
+      "B",
+      "C"
+    ],
+    "por_clase": {
+      "A": {
+        "valor_predictivo_positivo": 0.3333333333333333,
+        "sensibilidad": 1.0,
+        "especificidad": 0.0,
+        "f1": 0.5,
+        "soporte": 1
+      },
+      "B": {
+        "valor_predictivo_positivo": null,
+        "sensibilidad": 0.0,
+        "especificidad": 1.0,
+        "f1": null,
+        "soporte": 1
+      },
+      "C": {
+        "valor_predictivo_positivo": null,
+        "sensibilidad": 0.0,
+        "especificidad": 1.0,
+        "f1": null,
+        "soporte": 1
+      }
+    }
+  },
+  "intervalo_prueba": {
+    "estimable": false,
+    "unidad": "participante",
+    "motivo": "Hay 3 participantes en la prueba y se piden al menos 10 para un intervalo. No se remuestrean ventanas como si fueran personas."
+  },
+  "prueba_consumida": true,
+  "uso_permitido": "Sólo registros sintéticos de patrones A/B/C generados por este prototipo.",
+  "advertencia": "Resultado de software sobre patrones artificiales. No es sensibilidad, precisión clínica ni detección de TDAH. Las puntuaciones no están calibradas."
+}

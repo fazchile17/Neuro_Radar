@@ -1,0 +1,66 @@
+{
+  "config_version": "1.0.0",
+  "thresholds_note": "Umbrales técnicos provisionales para el prototipo. No son cortes clínicos validados.",
+  "filter": {
+    "highpass_hz": 0.1,
+    "lowpass_hz": 45.0,
+    "order": 4,
+    "min_duration_s": 30.0,
+    "edge_exclude_s": 5.0,
+    "notch_hz": null,
+    "notch_q": 30.0
+  },
+  "epochs": {
+    "tmin_s": -0.2,
+    "tmax_s": 1.0,
+    "baseline_tmin_s": -0.2,
+    "baseline_tmax_s": 0.0,
+    "reject_peak_uv": 150.0
+  },
+  "features": {
+    "beta_hz": [14.0, 21.0],
+    "theta_hz": [3.0, 7.0],
+    "utla_hz": [5.5, 10.5],
+    "beta_window_s": [0.0, 0.2],
+    "theta_window_s": [0.25, 0.37],
+    "beta_floor_v2": 1e-16,
+    "min_rt_n": 5,
+    "min_trials_sync": 8,
+    "min_duration_theta_s": 4.0,
+    "min_duration_beta_s": 2.0,
+    "response_window_s": 1.0,
+    "min_rt_s": 0.1
+  },
+  "quality": {
+    "flat_std_uv": 0.1,
+    "saturation_uv": 500.0,
+    "saturation_fraction": 0.01,
+    "clock_tolerance_samples": 1.0,
+    "min_good_channel_fraction": 0.6,
+    "line_noise_hz": 50.0,
+    "line_noise_ratio": 5.0
+  },
+  "limits": {
+    "max_bytes": 20000000,
+    "max_samples": 2000000,
+    "max_duration_s": 3600.0,
+    "max_channels": 64
+  },
+  "model": {
+    "domain": "patrones_sinteticos_ABC",
+    "allowed_origins": ["sintetico"],
+    "min_participants_per_class": 4,
+    "min_test_for_interval": 10,
+    "c_grid": [0.1, 1.0, 10.0]
+  },
+  "task": {
+    "p_go": 0.7,
+    "response_window_s": 1.0,
+    "min_rt_s": 0.1,
+    "isi_s": 1.5,
+    "practice_trials": 4
+  },
+  "mastoid_names": ["M1", "M2", "A1", "A2", "TP9", "TP10"],
+  "frontal_names": ["Fp1", "Fp2", "Fz", "F3", "F4", "F7", "F8", "AF3", "AF4", "AFz"],
+  "parietal_names": ["Pz", "P3", "P4", "P7", "P8", "CP1", "CP2", "CPz"]
+}

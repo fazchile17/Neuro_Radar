@@ -1,0 +1,24 @@
+:root { color: #1d1f21; background: #f6f4ef; font-family: "Segoe UI", sans-serif; }
+body { margin: 0 auto; max-width: 960px; padding: 1.2rem; }
+.aviso { background: #fff4cc; border: 1px solid #b08900; padding: 0.7rem 1rem; font-weight: 700; }
+button, input { font: inherit; }
+button { background: #1f4e79; color: #fff; border: 0; border-radius: 4px; padding: 0.55rem 0.8rem; margin: 0.25rem 0.25rem 0.25rem 0; }
+button:disabled { background: #8aa0b8; }
+.botones, form { margin: 0.6rem 0 1rem; }
+label { display: block; margin: 0.4rem 0; }
+#estado, #tarea-estado { min-height: 1.4rem; }
+canvas { width: 100%; height: auto; background: #fff; border: 1px solid #ccc; }
+table { width: 100%; border-collapse: collapse; background: #fff; }
+td, th { border: 1px solid #ddd; padding: 0.35rem; text-align: left; vertical-align: top; }
+.estimulo { font-size: 2rem; min-height: 3rem; }
+.abstencion { background: #f3e6e6; padding: 0.8rem; }
+.ok { background: #e7f2ea; padding: 0.8rem; }
+pre { white-space: pre-wrap; background: #fff; padding: 0.6rem; }
+.zona-drop { border: 2px dashed #1f4e79; background: #eef3f8; padding: 1rem; margin: 0.6rem 0 1rem; }
+.zona-drop.sobre { background: #d9e7f5; }
+button.activo { background: #0b3a5b; }
+progress { width: 100%; height: 1rem; }
+#lista-comparar label { display: block; margin: 0.2rem 0; }
+nav.botones { margin-bottom: 1rem; }
+.leyenda label { display: inline-flex; align-items: center; gap: 0.3rem; margin-right: 0.7rem; }
+#tabla-patrones tr { cursor: pointer; }
